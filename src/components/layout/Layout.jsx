@@ -98,13 +98,23 @@ function Layout() {
       path: '/sales',
       color: 'rose'
     },
-    { 
+    {
       label: 'Customers',
       icon: Users,
       path: '/customers',
       color: 'cyan'
     },
     { 
+      type: 'section',
+      label: 'People & Attendance'
+    },
+    {
+      label: 'People',
+      icon: Users,
+      path: '/people',
+      color: 'blue'
+    },
+    {
       label: 'Expenses',
       icon: DollarSign,
       path: '/expenses',

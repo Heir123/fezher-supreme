@@ -1,40 +1,125 @@
-const API_BASE_URL = 'https://fezher-api.fietprojects.workers.dev';
+﻿const API_BASE_URL =
+  import.meta.env.VITE_API_URL ||
+  'https://fezher-api.fietprojects.workers.dev'
+
+const getOrganizationId = () => {
+  try {
+    const organizationData = localStorage.getItem('organizationData')
+
+    if (!organizationData) {
+      return null
+    }
+
+    const organization = JSON.parse(organizationData)
+
+    return organization?.id || null
+  } catch (error) {
+    console.error('Failed to read organization data:', error)
+    return null
+  }
+}
 
 const request = async (endpoint, options = {}) => {
   try {
+    const token = localStorage.getItem('authToken')
+    const organizationId = getOrganizationId()
+
+    const isFormData =
+      typeof FormData !== 'undefined' &&
+      options.body instanceof FormData
+
+    const headers = {
+      ...(!isFormData
+        ? { 'Content-Type': 'application/json' }
+        : {}),
+
+      ...(token
+        ? {
+            Authorization: `Bearer ${token}`,
+          }
+        : {}),
+
+      ...(organizationId
+        ? {
+            'X-Organization-ID': organizationId,
+          }
+        : {}),
+
+      ...(options.headers || {}),
+    }
+
     const response = await fetch(`${API_BASE_URL}${endpoint}`, {
       method: options.method || 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(localStorage.getItem('authToken') && { 'Authorization': `Bearer ${localStorage.getItem('authToken')}` }),
-        ...options.headers,
-      },
-      body: options.body ? JSON.stringify(options.body) : undefined,
-    });
+      headers,
+      body: options.body
+        ? isFormData
+          ? options.body
+          : JSON.stringify(options.body)
+        : undefined,
+    })
 
-    const data = await response.json();
-    if (!response.ok) {
-      throw new Error(data.error || 'API request failed');
+    let data
+
+    try {
+      data = await response.json()
+    } catch {
+      data = {}
     }
-    return data;
+
+    if (!response.ok) {
+      throw new Error(
+        data.error || `API request failed (${response.status})`
+      )
+    }
+
+    return data
   } catch (error) {
-    console.error('API Error:', error);
-    throw error;
+    console.error('API Error:', error)
+    throw error
   }
-};
-
-export const loginUser = async (email, password, organizationSlug) => {
-  return request('/auth/login', {  // <-- Changed to /auth/login (no /api)
+}
+export const loginUser = async (
+  email,
+  password,
+  organizationSlug
+) => {
+  return request('/api/auth/login', {
     method: 'POST',
-    body: { email, password, organizationSlug },
-  });
-};
+    body: {
+      email,
+      password,
+      organizationSlug,
+    },
+  })
+}
 
-export const signupUser = async (email, password, organizationSlug) => {
-  return request('/auth/signup', {  // <-- Changed to /auth/signup (no /api)
+export const signupUser = async (
+  orgName,
+  orgSlug,
+  adminName,
+  adminEmail,
+  adminPassword
+) => {
+  return request('/api/auth/signup', {
     method: 'POST',
-    body: { email, password, organizationSlug },
-  });
-};
+    body: {
+      orgName,
+      orgSlug,
+      adminName,
+      adminEmail,
+      adminPassword,
+    },
+  })
+}
 
-export default request;
+export const getOrganizations = async () => {
+  return request('/api/organizations')
+}
+
+export const checkOrganization = async (slug) => {
+  return request(
+    `/api/organizations/slug/${encodeURIComponent(slug)}`
+  )
+}
+
+export default request

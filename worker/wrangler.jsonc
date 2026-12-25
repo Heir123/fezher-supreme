@@ -1,0 +1,26 @@
+﻿{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fezher-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-09-08",
+  "r2_buckets": [
+    {
+      "binding": "ORGANIZATION_ASSETS",
+      "bucket_name": "fezher-assets"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "REALTIME_HUB",
+        "class_name": "FezherRealtimeHub"
+      }
+    ]
+  },
+  "exports": {
+    "FezherRealtimeHub": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  }
+}
