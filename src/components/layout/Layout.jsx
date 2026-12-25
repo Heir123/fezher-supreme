@@ -216,6 +216,16 @@ function Layout() {
         <nav className="flex-1 overflow-y-auto px-3 py-4">
           <div className="space-y-1">
             {navItems.map((item) => {
+              if (item.type === 'section') {
+                return !isCollapsed ? (
+                  <div
+                    key={`section-${item.label}`}
+                    className="px-3 pt-5 pb-2 text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500"
+                  >
+                    {item.label}
+                  </div>
+                ) : null
+              }
               const isActive = location.pathname === item.path
               const colorClasses = getColorClasses(item.color)
               return (
