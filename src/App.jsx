@@ -18,6 +18,7 @@ import Sales from './Pages/Sales'
 import Customers from './Pages/Customers'
 import Analytics from './Pages/Analytics'
 import Users from './Pages/admin/Users'
+import AccessControl from './Pages/admin/AccessControl'
 import Inventory from './Pages/inventory/Inventory'
 import Expenses from './Pages/expenses/Expenses'
 import ProfitLoss from './Pages/reports/ProfitLoss'
@@ -82,6 +83,7 @@ function App() {
                     <Route path="customers" element={<Customers />} />
                     <Route path="people" element={<People />} />
                     <Route path="users" element={<Users />} />
+                    <Route path="access-control" element={<AccessControl />} />
                     <Route path="email-reports" element={<EmailReports />} />
                     <Route path="bank-reconciliation" element={<BankReconciliation />} />
                     <Route path="budget" element={<BudgetTracking />} />

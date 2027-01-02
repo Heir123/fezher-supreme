@@ -14,6 +14,7 @@ import {
   ChevronDown,
   User,
   Settings,
+  ShieldCheck,
   HelpCircle,
   TrendingUp,
   Wallet,
@@ -36,7 +37,7 @@ function Layout() {
   const [isProfileOpen, setIsProfileOpen] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
-  const { user, logout } = useAuth()
+  const { user, logout, isPlatformSuperadmin, isOrganizationAdmin } = useAuth()
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -150,6 +151,14 @@ function Layout() {
       path: '/organizations',
       color: 'indigo'
     },
+    ...(isPlatformSuperadmin || isOrganizationAdmin
+      ? [{
+          label: 'Access Control',
+          icon: ShieldCheck,
+          path: '/access-control',
+          color: 'violet'
+        }]
+      : []),
     { 
       label: 'Feedback',
       icon: MessageSquare,
@@ -388,8 +397,8 @@ function Layout() {
         <footer className="border-t border-gray-200/80 dark:border-gray-700/80 bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm px-6 py-3">
           <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs text-gray-400 dark:text-gray-500">
-              <span>© 2026 Fezher Supreme</span>
-              <span className="hidden sm:inline">•</span>
+              <span>Â© 2026 Fezher Supreme</span>
+              <span className="hidden sm:inline">â€¢</span>
               <span>v2.0.0</span>
             </div>
             <div className="flex items-center gap-4 text-xs text-gray-400 dark:text-gray-500">
